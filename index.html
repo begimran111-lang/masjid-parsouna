@@ -1,0 +1,1375 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Masjid - Gram Parsouna | Jamaat Timings</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & Noto Sans Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#F8F6F0',
+            emeraldDeep: '#0F5132',
+            emeraldRich: '#14532D',
+            goldMuted: '#C8A24D',
+            goldSoft: '#E9D8A6',
+            nightBg: '#0B1612',
+            nightCard: '#12221C',
+            nightBorder: '#1E3A2F',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', '"Noto Sans Devanagari"', 'sans-serif'],
+            deva: ['"Noto Sans Devanagari"', '"Plus Jakarta Sans"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Subtle Islamic geometric header pattern using pure CSS gradients */
+    .islamic-pattern {
+      background-color: #0F5132;
+      background-image:
+        radial-gradient(circle at 25% 25%, rgba(200, 162, 77, 0.14) 2px, transparent 2px),
+        radial-gradient(circle at 75% 75%, rgba(200, 162, 77, 0.12) 2px, transparent 2px),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.04) 25%, transparent 25%),
+        linear-gradient(225deg, rgba(255, 255, 255, 0.04) 25%, transparent 25%);
+      background-size: 28px 28px;
+    }
+
+    .dark .islamic-pattern {
+      background-color: #0A2E1E;
+      background-image:
+        radial-gradient(circle at 25% 25%, rgba(200, 162, 77, 0.16) 2px, transparent 2px),
+        radial-gradient(circle at 75% 75%, rgba(200, 162, 77, 0.12) 2px, transparent 2px),
+        linear-gradient(135deg, rgba(200, 162, 77, 0.03) 25%, transparent 25%),
+        linear-gradient(225deg, rgba(200, 162, 77, 0.03) 25%, transparent 25%);
+      background-size: 28px 28px;
+    }
+
+    /* Elderly-friendly font scaling mode (A+) */
+    body.large-font {
+      font-size: 1.15rem;
+    }
+    body.large-font .scale-time {
+      font-size: 1.45rem !important;
+      line-height: 1.75rem !important;
+    }
+    body.large-font .scale-title {
+      font-size: 1.25rem !important;
+    }
+    body.large-font .scale-hero-time {
+      font-size: 2.35rem !important;
+    }
+
+    /* Smooth scrolling and clean tap feedback */
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(15, 81, 50, 0.25);
+      border-radius: 9999px;
+    }
+
+    /* Hide scrollbar for clean horizontal pills */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-ivory text-slate-900 dark:bg-nightBg dark:text-slate-100 font-sans antialiased transition-colors duration-200">
+  <!-- Main Mobile-First App Container -->
+  <div class="mx-auto max-w-md min-h-screen flex flex-col bg-ivory dark:bg-nightBg shadow-2xl sm:border-x sm:border-slate-200/70 dark:sm:border-nightBorder relative">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="islamic-pattern text-white px-4 pt-4 pb-5 rounded-b-3xl shadow-lg sticky top-0 z-30">
+      <!-- Top Control Bar: Sync Indicator + Lang + Font + Dark Mode -->
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <!-- Sync Status Badge -->
+        <div id="syncBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/25 backdrop-blur-sm border border-white/15 text-[11px] font-medium">
+          <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span id="syncText">Connecting...</span>
+        </div>
+
+        <!-- Utility Controls -->
+        <div class="flex items-center gap-1.5">
+          <!-- Language Switcher -->
+          <div class="flex bg-black/25 rounded-full p-0.5 border border-white/15 text-[11px] font-semibold">
+            <button onclick="setLanguage('hinglish')" data-lang-btn="hinglish" class="lang-btn px-2 py-1 rounded-full transition">Hing</button>
+            <button onclick="setLanguage('hi')" data-lang-btn="hi" class="lang-btn px-2 py-1 rounded-full transition">हिंदी</button>
+            <button onclick="setLanguage('en')" data-lang-btn="en" class="lang-btn px-2 py-1 rounded-full transition">EN</button>
+          </div>
+          <!-- Font Size Toggle (A / A+) -->
+          <button id="fontToggleBtn" onclick="toggleFontSize()" title="Font Size" class="w-8 h-8 rounded-full bg-black/25 border border-white/15 flex items-center justify-center text-xs font-bold hover:bg-white/15 active:scale-95 transition">
+            A+
+          </button>
+          <!-- Dark Mode Toggle -->
+          <button id="themeToggleBtn" onclick="toggleDarkMode()" title="Dark Mode" class="w-8 h-8 rounded-full bg-black/25 border border-white/15 flex items-center justify-center hover:bg-white/15 active:scale-95 transition">
+            <span id="themeIcon" class="text-sm">🌙</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Masjid Name & Live Clock Row -->
+      <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <!-- Small Crescent + Star inline SVG -->
+            <svg class="w-5 h-5 text-goldMuted shrink-0" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12.5 2a9.97 9.97 0 0 0-8.6 14.9A10 10 0 1 0 12.5 2zm0 2a8 8 0 0 1 6.72 12.34A8 8 0 0 1 6.18 6.96 7.97 7.97 0 0 1 12.5 4z"/>
+              <path d="M16.5 6.5l.7 1.4 1.5.2-1.1 1.1.3 1.5-1.4-.7-1.4.7.3-1.5-1.1-1.1 1.5-.2.7-1.4z"/>
+            </svg>
+            <h1 id="headerMasjidName" class="text-lg font-extrabold tracking-tight truncate">Masjid - Gram Parsouna</h1>
+          </div>
+          <p id="headerLocation" class="text-xs text-emerald-100/90 mt-0.5 pl-6 truncate">Bareilly, Uttar Pradesh</p>
+        </div>
+
+        <!-- Live Current Time Clock -->
+        <div class="text-right shrink-0 bg-black/20 px-3 py-1.5 rounded-2xl border border-goldMuted/30">
+          <div id="liveClock" class="text-sm font-bold tabular-nums tracking-tight text-goldSoft">--:--:-- --</div>
+          <div id="liveDayName" class="text-[10px] text-emerald-100/80 uppercase tracking-wider">Loading</div>
+        </div>
+      </div>
+
+      <!-- Dual Date Strip (Gregorian & Hijri) -->
+      <div class="mt-3 pt-2.5 border-t border-white/15 flex items-center justify-between text-[11px] text-emerald-50/95 gap-2">
+        <span id="gregorianDate" class="truncate font-medium">--</span>
+        <span class="w-1 h-1 rounded-full bg-goldMuted shrink-0"></span>
+        <span id="hijriDate" class="truncate font-semibold text-goldSoft text-right">--</span>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT AREA ==================== -->
+    <main class="flex-1 px-4 pt-4 pb-24 space-y-4">
+
+      <!-- TAB 1: TIMINGS (HOME) -->
+      <section id="tab-timings" class="space-y-4">
+
+        <!-- Hero Card: Next Jamaat Highlight & Countdown -->
+        <div class="rounded-3xl bg-gradient-to-br from-emeraldDeep via-emeraldRich to-emerald-950 text-white p-5 shadow-lg border border-goldMuted/40 relative overflow-hidden">
+          <div class="absolute -right-6 -bottom-6 w-28 h-28 rounded-full border-8 border-goldMuted/15 pointer-events-none"></div>
+          <div class="flex items-start justify-between gap-3 relative z-10">
+            <div>
+              <p id="lblNextJamaat" class="text-xs uppercase tracking-wider text-goldSoft font-semibold">Agli Jamaat</p>
+              <h2 id="nextPrayerName" class="text-2xl font-extrabold mt-0.5 scale-title">--</h2>
+              <p class="text-xs text-emerald-100/90 mt-1">
+                <span id="lblHeroAzan">Azan:</span> <strong id="nextPrayerAzan" class="text-white">--:--</strong>
+              </p>
+            </div>
+            <div class="text-right">
+              <div id="nextPrayerJamaat" class="text-3xl font-extrabold tabular-nums tracking-tight text-goldSoft scale-hero-time">--:--</div>
+              <span id="nextPrayerCountdown" class="inline-block mt-1.5 px-2.5 py-1 rounded-full bg-goldMuted/25 border border-goldMuted/50 text-[11px] font-bold text-white">
+                --
+              </span>
+            </div>
+          </div>
+          <!-- Friday Jumu'ah Badge if today is Friday -->
+          <div id="fridayHighlightBanner" class="hidden mt-3 pt-2.5 border-t border-white/15 flex items-center justify-between text-xs text-goldSoft font-semibold">
+            <span id="lblFridayMubarak">✨ Jumu'ah Mubarak! Aaj Jumu'ah ki Jamaat</span>
+            <span id="fridayHeroTime">--:--</span>
+          </div>
+        </div>
+
+        <!-- Pinned Masjid Elan Banner -->
+        <div id="pinnedElanCard" class="hidden rounded-2xl bg-amber-50 dark:bg-amber-950/35 border border-goldMuted/50 p-3.5 shadow-sm">
+          <div class="flex items-start gap-2.5">
+            <span class="text-lg leading-none mt-0.5">📢</span>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span id="pinnedElanCategory" class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-goldMuted/25 text-amber-900 dark:text-goldSoft">Zaroori Elan</span>
+                <button onclick="switchTab('elan')" class="text-[11px] font-semibold text-emeraldDeep dark:text-goldSoft underline" id="lblSeeAllElan">Sab Dekhein</button>
+              </div>
+              <p id="pinnedElanText" class="text-sm font-medium text-slate-800 dark:text-amber-50 mt-1 leading-snug"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Prayer Timetable Card -->
+        <div class="rounded-3xl bg-white dark:bg-nightCard border border-slate-200/80 dark:border-nightBorder shadow-sm overflow-hidden">
+          <!-- Table Header -->
+          <div class="grid grid-cols-12 items-center px-4 py-2.5 bg-slate-50 dark:bg-black/25 border-b border-slate-200/80 dark:border-nightBorder text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <div class="col-span-5" id="colNamaz">Namaz</div>
+            <div class="col-span-3 text-center" id="colAzan">Azan</div>
+            <div class="col-span-4 text-right" id="colJamaat">Jamaat</div>
+          </div>
+          <!-- Rows Container -->
+          <div id="prayerRowsContainer" class="divide-y divide-slate-100 dark:divide-nightBorder/70"></div>
+        </div>
+
+        <!-- Optional Special Timings (Ramzan / Eid) -->
+        <div id="specialTimingsCard" class="hidden rounded-3xl bg-white dark:bg-nightCard border border-goldMuted/40 shadow-sm overflow-hidden">
+          <button onclick="toggleSpecialCollapse()" class="w-full px-4 py-3 flex items-center justify-between bg-amber-50/70 dark:bg-amber-950/20">
+            <div class="flex items-center gap-2">
+              <span class="text-base">🌙</span>
+              <span id="lblSpecialTitle" class="text-sm font-bold text-emeraldDeep dark:text-goldSoft">Khas Auqaat (Ramzan / Eid)</span>
+            </div>
+            <span id="specialChevron" class="text-xs font-bold text-slate-500">▼</span>
+          </button>
+          <div id="specialTimingsBody" class="divide-y divide-slate-100 dark:divide-nightBorder/70 px-4"></div>
+        </div>
+
+        <!-- Last Updated Footer & Change Note -->
+        <div class="rounded-2xl bg-white/80 dark:bg-nightCard/80 border border-slate-200/70 dark:border-nightBorder px-4 py-3 text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span id="lblLastUpdated" class="font-semibold text-slate-500 dark:text-slate-400">Aakhiri Update:</span>
+            <span id="lastUpdatedDisplay" class="font-bold text-emeraldDeep dark:text-goldSoft">--</span>
+          </div>
+          <p id="lastUpdateNoteDisplay" class="hidden text-xs italic text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-black/20 rounded-xl px-2.5 py-1.5"></p>
+          <p id="defaultSampleHint" class="text-[11px] text-amber-800 dark:text-amber-300/90 pt-1 border-t border-slate-100 dark:border-nightBorder">
+            ⚠️ Note: Yeh abhi sample timings hain. Admin panel se apne gaon ki masjid ka sahi time update karein.
+          </p>
+        </div>
+
+        <!-- One-Tap Share Actions -->
+        <div class="grid grid-cols-2 gap-3">
+          <button onclick="shareOnWhatsApp()" class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-[#1E8E4E] hover:bg-[#187A42] active:scale-[0.98] text-white font-bold text-sm shadow-md transition">
+            <span>📲</span>
+            <span id="btnWhatsApp">WhatsApp Share</span>
+          </button>
+          <button onclick="copyTimetable()" class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-white dark:bg-nightCard border border-emeraldDeep/25 dark:border-goldMuted/40 hover:bg-emerald-50 dark:hover:bg-white/5 active:scale-[0.98] text-emeraldDeep dark:text-goldSoft font-bold text-sm shadow-sm transition">
+            <span>📋</span>
+            <span id="btnCopy">Copy Time</span>
+          </button>
+        </div>
+
+        <!-- Optional Contact Imam / Muazzin Card -->
+        <div id="contactCard" class="hidden rounded-2xl bg-emerald-50/70 dark:bg-nightCard border border-emeraldDeep/20 dark:border-nightBorder px-4 py-3 flex items-center justify-between gap-3">
+          <div>
+            <p id="lblContactTitle" class="text-[11px] font-bold uppercase tracking-wider text-emeraldDeep dark:text-goldSoft">Imam / Muazzin Sampark</p>
+            <p id="contactNumberDisplay" class="text-sm font-bold text-slate-800 dark:text-white mt-0.5"></p>
+          </div>
+          <a id="contactCallLink" href="#" class="px-4 py-2 rounded-xl bg-emeraldDeep text-white text-xs font-bold shadow hover:bg-emeraldRich transition">
+            📞 Call
+          </a>
+        </div>
+      </section>
+
+      <!-- TAB 2: ELAN (ANNOUNCEMENTS) -->
+      <section id="tab-elan" class="hidden space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 id="lblElanHeading" class="text-lg font-extrabold text-emeraldDeep dark:text-goldSoft">Masjid Ke Elan</h2>
+            <p id="lblElanSub" class="text-xs text-slate-500 dark:text-slate-400">Gaon ki masjid ke zaroori notices aur updates</p>
+          </div>
+          <span class="text-2xl">📣</span>
+        </div>
+
+        <div id="elanListContainer" class="space-y-3"></div>
+      </section>
+
+      <!-- TAB 3: ADMIN PANEL -->
+      <section id="tab-admin" class="hidden space-y-4">
+
+        <!-- Admin PIN Lock Screen -->
+        <div id="adminLockCard" class="rounded-3xl bg-white dark:bg-nightCard border border-slate-200 dark:border-nightBorder p-6 shadow-sm text-center space-y-4">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 flex items-center justify-center text-2xl border border-emeraldDeep/15">
+            🔐
+          </div>
+          <div>
+            <h2 id="lblAdminLoginTitle" class="text-lg font-extrabold text-emeraldDeep dark:text-goldSoft">Admin Panel Lock</h2>
+            <p id="lblAdminLoginDesc" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Sirf Imam, Muazzin ya Committee Admin ke liye 4-digit PIN daalein.</p>
+          </div>
+
+          <div class="max-w-[200px] mx-auto">
+            <input id="adminPinInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••"
+              class="w-full text-center text-2xl tracking-[0.6em] font-bold py-3 rounded-2xl border border-slate-300 dark:border-nightBorder bg-slate-50 dark:bg-black/30 focus:outline-none focus:ring-2 focus:ring-emeraldDeep" />
+          </div>
+
+          <p id="defaultPinHint" class="text-[11px] text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 border border-goldMuted/40 rounded-xl p-2.5">
+            First-time default PIN: <strong>1234</strong> — login ke turant baad Settings se apna naya PIN zaroor badlein.
+          </p>
+
+          <button onclick="verifyAdminPin()" class="w-full py-3 rounded-2xl bg-emeraldDeep hover:bg-emeraldRich text-white font-bold text-sm shadow-md active:scale-[0.98] transition">
+            Unlock Admin Panel
+          </button>
+        </div>
+
+        <!-- Unlocked Admin Dashboard -->
+        <div id="adminDashboard" class="hidden space-y-4">
+          <!-- Admin Top Strip -->
+          <div class="flex items-center justify-between bg-emeraldDeep text-white rounded-2xl px-4 py-3 shadow-sm">
+            <div>
+              <p class="text-xs text-goldSoft font-bold">Admin Mode Active</p>
+              <p class="text-[11px] text-emerald-100">Changes sabke phone par live update honge</p>
+            </div>
+            <button onclick="lockAdmin()" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold">
+              Lock
+            </button>
+          </div>
+
+          <!-- Admin Sub-Tabs -->
+          <div class="flex gap-1.5 bg-white dark:bg-nightCard p-1 rounded-2xl border border-slate-200 dark:border-nightBorder overflow-x-auto no-scrollbar">
+            <button onclick="switchAdminSub('times')" data-admin-sub="times" class="admin-sub-btn flex-1 whitespace-nowrap px-3 py-2 rounded-xl text-xs font-bold transition">🕒 Timings</button>
+            <button onclick="switchAdminSub('elan')" data-admin-sub="elan" class="admin-sub-btn flex-1 whitespace-nowrap px-3 py-2 rounded-xl text-xs font-bold transition">📣 Elan</button>
+            <button onclick="switchAdminSub('settings')" data-admin-sub="settings" class="admin-sub-btn flex-1 whitespace-nowrap px-3 py-2 rounded-xl text-xs font-bold transition">⚙️ Settings</button>
+            <button onclick="switchAdminSub('logs')" data-admin-sub="logs" class="admin-sub-btn flex-1 whitespace-nowrap px-3 py-2 rounded-xl text-xs font-bold transition">📜 History</button>
+          </div>
+
+          <!-- Sub-Tab 1: Update Prayer Timings -->
+          <div id="admin-sub-times" class="space-y-3">
+            <div id="adminTimeInputs" class="space-y-2.5"></div>
+
+            <div class="rounded-2xl bg-white dark:bg-nightCard border border-slate-200 dark:border-nightBorder p-3.5 space-y-2">
+              <label class="text-xs font-bold text-slate-600 dark:text-slate-300">Change ki wajah (optional note)</label>
+              <input id="changeReasonInput" type="text" placeholder="e.g., Sardi ke hisab se time badla"
+                class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-nightBorder bg-slate-50 dark:bg-black/30 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldDeep" />
+            </div>
+
+            <button onclick="saveAllTimings()" class="w-full py-3.5 rounded-2xl bg-emeraldDeep hover:bg-emeraldRich active:scale-[0.98] text-white font-bold text-sm shadow-md transition">
+              ✅ Save &amp; Update Sabke Liye
+            </button>
+          </div>
+
+          <!-- Sub-Tab 2: Elan Manager -->
+          <div id="admin-sub-elan" class="hidden space-y-4">
+            <div class="rounded-2xl bg-white dark:bg-nightCard border border-slate-200 dark:border-nightBorder p-4 space-y-3">
+              <h3 class="text-sm font-bold text-emeraldDeep dark:text-goldSoft">Naya Elan Post Karein</h3>
+              <select id="newElanCategory" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-nightBorder bg-slate-50 dark:bg-black/30 text-sm">
+                <option value="Zaroori Elan">Zaroori Elan</option>
+                <option value="Time Badlav">Time Badlav</option>
+                <option value="Bayan">Bayan</option>
+                <option value="Safai">Safai</option>
+              </select>
+              <textarea id="newElanText" rows="3" placeholder="Elan yahan likhein..."
+                class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-nightBorder bg-slate-50 dark:bg-black/30 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldDeep"></textarea>
+              <label class="flex items-center gap-2 text-xs font-medium cursor-pointer">
+                <input id="newElanPinned" type="checkbox" class="rounded text-emeraldDeep" />
+                <span>Home screen par upar pin karein</span>
+              </label>
+              <button onclick="addAnnouncement()" class="w-full py-3 rounded-xl bg-emeraldDeep text-white font-bold text-sm shadow hover:bg-emeraldRich transition">
+                Post Elan
+              </button>
+            </div>
+
+            <div id="adminElanList" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Sub-Tab 3: Settings -->
+          <div id="admin-sub-settings" class="hidden space-y-3">
+            <div class="rounded-2xl bg-white dark:bg-nightCard border border-slate-200 dark:border-nightBorder p-4 space-y-3">
+              <h3 class="text-sm font-bold text-emeraldDeep dark:text-goldSoft">Masjid Settings</h3>
+              <div>
+                <label class="text-xs font-semibold text-slate-500">Masjid ka Naam</label>
+                <input id="setMasjidName" type="text" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-nightBorder bg-slate-50 dark:bg-black/30 text-sm" />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-slate-500">Gaon / Shahar</label>
+                <input id="setLocation" type="text" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-nightBorder bg-slate-50 dark:bg-black/30 text-sm" />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-slate-500">Imam / Muazzin Phone (Optional)</label>
+                <input id="setContact" type="tel" placeholder="+91 9876543210" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-nightBorder bg-slate-50 dark:bg-black/30 text-sm" />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-slate-500">Hijri Date Adjustment (Chand ke hisab se)</label>
+                <select id="setHijriOffset" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-nightBorder bg-slate-50 dark:bg-black/30 text-sm">
+                  <option value="-2">-2 din</option>
+                  <option value="-1">-1 din</option>
+                  <option value="0">0 (Default)</option>
+                  <option value="1">+1 din</option>
+                  <option value="2">+2 din</option>
+                </select>
+              </div>
+              <button onclick="saveSettings()" class="w-full py-3 rounded-xl bg-emeraldDeep text-white font-bold text-sm shadow">
+                Save Masjid Settings
+              </button>
+            </div>
+
+            <!-- Special Timings Config -->
+            <div class="rounded-2xl bg-white dark:bg-nightCard border border-slate-200 dark:border-nightBorder p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold text-emeraldDeep dark:text-goldSoft">Khas Auqaat (Ramzan / Eid)</h3>
+                <label class="inline-flex items-center gap-2 text-xs font-bold cursor-pointer">
+                  <input id="setSpecialEnabled" type="checkbox" class="rounded text-emeraldDeep" />
+                  <span>Show</span>
+                </label>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5 text-xs">
+                <div>
+                  <label class="font-semibold text-slate-500">Sehri End</label>
+                  <input id="spSehri" type="time" class="w-full mt-1 px-2 py-2 rounded-xl border border-slate-300 dark:border-nightBorder bg-slate-50 dark:bg-black/30" />
+                </div>
+                <div>
+                  <label class="font-semibold text-slate-500">Iftar</label>
+                  <input id="spIftar" type="time" class="w-full mt-1 px-2 py-2 rounded-xl border border-slate-300 dark:border-nightBorder bg-slate-50 dark:bg-black/30" />
+                </div>
+                <div>
+                  <label class="font-semibold text-slate-500">Taraweeh</label>
+                  <input id="spTaraweeh" type="time" class="w-full mt-1 px-2 py-2 rounded-xl border border-slate-300 dark:border-nightBorder bg-slate-50 dark:bg-black/30" />
+                </div>
+                <div>
+                  <label class="font-semibold text-slate-500">Eid Jamaat</label>
+                  <input id="spEid" type="time" class="w-full mt-1 px-2 py-2 rounded-xl border border-slate-300 dark:border-nightBorder bg-slate-50 dark:bg-black/30" />
+                </div>
+              </div>
+              <button onclick="saveSpecialTimings()" class="w-full py-2.5 rounded-xl bg-goldMuted text-slate-900 font-bold text-sm">
+                Save Khas Auqaat
+              </button>
+            </div>
+
+            <!-- Change Admin PIN -->
+            <div class="rounded-2xl bg-white dark:bg-nightCard border border-slate-200 dark:border-nightBorder p-4 space-y-3">
+              <h3 class="text-sm font-bold text-emeraldDeep dark:text-goldSoft">Change Admin PIN</h3>
+              <input id="newPinInput" type="password" inputmode="numeric" maxlength="4" placeholder="Naya 4-digit PIN"
+                class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-nightBorder bg-slate-50 dark:bg-black/30 text-sm" />
+              <button onclick="changeAdminPin()" class="w-full py-2.5 rounded-xl bg-slate-800 dark:bg-slate-700 text-white font-bold text-sm">
+                Update PIN
+              </button>
+            </div>
+          </div>
+
+          <!-- Sub-Tab 4: Change History Log -->
+          <div id="admin-sub-logs" class="hidden space-y-2.5">
+            <h3 class="text-sm font-bold text-emeraldDeep dark:text-goldSoft">Aakhiri 10 Badlav (History Log)</h3>
+            <div id="historyLogContainer" class="space-y-2"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== BOTTOM NAVIGATION ==================== -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white/95 dark:bg-nightCard/95 backdrop-blur-md border-t border-slate-200 dark:border-nightBorder px-3 py-2 z-40 shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
+      <div class="grid grid-cols-3 gap-2">
+        <button onclick="switchTab('timings')" data-nav="timings" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+          <span class="text-lg leading-none">🕌</span>
+          <span id="navTimings" class="text-[11px] font-bold mt-1">Timings</span>
+        </button>
+        <button onclick="switchTab('elan')" data-nav="elan" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition relative">
+          <span class="text-lg leading-none">📢</span>
+          <span id="navElan" class="text-[11px] font-bold mt-1">Elan</span>
+        </button>
+        <button onclick="switchTab('admin')" data-nav="admin" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+          <span class="text-lg leading-none">⚙️</span>
+          <span id="navAdmin" class="text-[11px] font-bold mt-1">Admin</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ==================== TOAST MESSAGE BOX (NO alert/confirm) ==================== -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-slate-900 text-white text-xs font-semibold shadow-xl opacity-0 pointer-events-none transition-all duration-300 max-w-[90%] text-center">
+    </div>
+  </div>
+
+  <!-- ==================== FIREBASE & APP LOGIC ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // ----- DEFAULT DATA (North India Winter Sample Defaults) -----
+    const DEFAULT_STATE = {
+      settings: {
+        masjidName: "Masjid - Gram Parsouna",
+        location: "Bareilly, Uttar Pradesh",
+        contact: "",
+        hijriOffset: 0,
+        adminPin: "1234",
+        pinChanged: false,
+        isSampleData: true,
+      },
+      timings: {
+        fajr:    { azan: "05:45", jamaat: "06:15", updatedAt: 0 },
+        zuhr:    { azan: "12:45", jamaat: "13:15", updatedAt: 0 },
+        asr:     { azan: "15:45", jamaat: "16:05", updatedAt: 0 },
+        maghrib: { azan: "17:22", jamaat: "17:27", updatedAt: 0 },
+        isha:    { azan: "18:50", jamaat: "19:15", updatedAt: 0 },
+        jumuah:  { azan: "12:50", jamaat: "13:30", updatedAt: 0 },
+      },
+      special: {
+        enabled: false,
+        sehri: "05:15",
+        iftar: "18:10",
+        taraweeh: "20:00",
+        eid: "08:00",
+      },
+      announcements: [
+        {
+          id: "sample-1",
+          category: "Zaroori Elan",
+          text: "Assalamu Alaikum! Sardi ke mausam ko dekhte hue Fajr aur Isha ki Jamaat ka time check karke hi masjid tashreef laayein.",
+          pinned: true,
+          createdAt: Date.now() - 3600 * 1000 * 4,
+        },
+        {
+          id: "sample-2",
+          category: "Bayan",
+          text: "Har Jumu'ah ko Azan se 20 minute pehle mukhtasar bayan hota hai, waqt se aane ki koshish karein.",
+          pinned: false,
+          createdAt: Date.now() - 3600 * 1000 * 24,
+        }
+      ],
+      lastUpdatedAt: Date.now(),
+      lastUpdateNote: "",
+      history: [],
+    };
+
+    // ----- TRANSLATIONS -----
+    const I18N = {
+      hinglish: {
+        nextJamaat: "Agli Jamaat",
+        azan: "Azan",
+        jamaat: "Jamaat",
+        namaz: "Namaz",
+        fridayMubarak: "Jumu'ah Mubarak! Aaj Jumu'ah",
+        seeAllElan: "Sab Dekhein",
+        specialTitle: "Khas Auqaat (Ramzan / Eid)",
+        lastUpdated: "Aakhiri Update:",
+        sampleHint: "⚠️ Note: Yeh abhi sample timings hain. Admin panel se apne gaon ki masjid ka sahi time update karein.",
+        waBtn: "WhatsApp Share",
+        copyBtn: "Copy Time",
+        contactTitle: "Imam / Muazzin Sampark",
+        elanHeading: "Masjid Ke Elan",
+        elanSub: "Gaon ki masjid ke zaroori notices aur updates",
+        adminTitle: "Admin Panel Lock",
+        adminDesc: "Sirf Imam, Muazzin ya Committee Admin ke liye 4-digit PIN daalein.",
+        navTimings: "Timings",
+        navElan: "Elan",
+        navAdmin: "Admin",
+        updatedBadge: "Updated",
+        liveNow: "Abhi Waqt Hai",
+        baki: "baki",
+        tomorrow: "Kal",
+        prayers: { fajr: "Fajr", zuhr: "Zuhr", asr: "Asr", maghrib: "Maghrib", isha: "Isha", jumuah: "Jumu'ah" },
+        specialLabels: { sehri: "Sehri End", iftar: "Iftar", taraweeh: "Taraweeh", eid: "Eid Jamaat" },
+      },
+      hi: {
+        nextJamaat: "अगली जमात",
+        azan: "अज़ान",
+        jamaat: "जमात",
+        namaz: "नमाज़",
+        fridayMubarak: "जुमा मुबारक! आज जुमा",
+        seeAllElan: "सब देखें",
+        specialTitle: "ख़ास औक़ात (रमज़ान / ईद)",
+        lastUpdated: "आख़िरी अपडेट:",
+        sampleHint: "⚠️ नोट: ये अभी सैंपल टाइमिंग हैं। एडमिन पैनल से अपने गाँव की मस्जिद का सही समय अपडेट करें।",
+        waBtn: "व्हाट्सएप शेयर",
+        copyBtn: "कॉपी टाइम",
+        contactTitle: "इमाम / मुअज़्ज़िन संपर्क",
+        elanHeading: "मस्जिद के एलान",
+        elanSub: "गाँव की मस्जिद के ज़रूरी नोटिस और अपडेट्स",
+        adminTitle: "एडमिन पैनल लॉक",
+        adminDesc: "सिर्फ़ इमाम, मुअज़्ज़िन या कमेटी एडमिन के लिए 4-अंकों का PIN डालें।",
+        navTimings: "टाइमिंग",
+        navElan: "एलान",
+        navAdmin: "एडमिन",
+        updatedBadge: "नया",
+        liveNow: "अभी वक़्त है",
+        baki: "बाक़ी",
+        tomorrow: "कल",
+        prayers: { fajr: "फ़ज्र", zuhr: "ज़ुहर", asr: "अस्र", maghrib: "मग़रिब", isha: "ईशा", jumuah: "जुमा" },
+        specialLabels: { sehri: "सेहरी ख़त्म", iftar: "इफ़्तार", taraweeh: "तरावीह", eid: "ईद जमात" },
+      },
+      en: {
+        nextJamaat: "Next Jamaat",
+        azan: "Azan",
+        jamaat: "Jamaat",
+        namaz: "Prayer",
+        fridayMubarak: "Jumu'ah Mubarak! Today is Jumu'ah",
+        seeAllElan: "View All",
+        specialTitle: "Special Timings (Ramadan / Eid)",
+        lastUpdated: "Last Updated:",
+        sampleHint: "⚠️ Note: These are sample winter timings. Please update exact mosque timings via the Admin panel.",
+        waBtn: "Share WhatsApp",
+        copyBtn: "Copy Times",
+        contactTitle: "Imam / Muazzin Contact",
+        elanHeading: "Masjid Announcements",
+        elanSub: "Important notices & updates for our village mosque",
+        adminTitle: "Admin Panel Lock",
+        adminDesc: "Enter the 4-digit PIN (Imam / Muazzin / Committee only).",
+        navTimings: "Timings",
+        navElan: "Notices",
+        navAdmin: "Admin",
+        updatedBadge: "Updated",
+        liveNow: "Time Now",
+        baki: "left",
+        tomorrow: "Tomorrow",
+        prayers: { fajr: "Fajr", zuhr: "Zuhr", asr: "Asr", maghrib: "Maghrib", isha: "Isha", jumuah: "Jumu'ah" },
+        specialLabels: { sehri: "Sehri End", iftar: "Iftar", taraweeh: "Taraweeh", eid: "Eid Jamaat" },
+      },
+    };
+
+    const PRAYER_ORDER = ["fajr", "zuhr", "asr", "maghrib", "isha", "jumuah"];
+    const STORAGE_KEY = "masjid_parsouna_state_v1";
+
+    // ----- APP RUNTIME STATE -----
+    let state = loadLocalState();
+    let currentLang = localStorage.getItem("masjid_lang") || "hinglish";
+    let isLargeFont = localStorage.getItem("masjid_large_font") === "1";
+    let isDarkMode = localStorage.getItem("masjid_dark_mode") === "1";
+    let isAdminUnlocked = false;
+    let specialCollapsed = false;
+
+    // Firebase variables
+    let db = null;
+    let auth = null;
+    let firestoreDocRef = null;
+    let isFirebaseLive = false;
+
+    // ----- UTILITIES -----
+    function clone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            ...clone(DEFAULT_STATE),
+            ...parsed,
+            settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) },
+            timings: { ...DEFAULT_STATE.timings, ...(parsed.timings || {}) },
+            special: { ...DEFAULT_STATE.special, ...(parsed.special || {}) },
+          };
+        }
+      } catch (e) {
+        console.warn("Local load error:", e);
+      }
+      return clone(DEFAULT_STATE);
+    }
+
+    function saveLocalState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn("Local save error:", e);
+      }
+    }
+
+    function format12Hour(hhmm) {
+      if (!hhmm || !hhmm.includes(":")) return "--:--";
+      const [hStr, mStr] = hhmm.split(":");
+      let h = parseInt(hStr, 10);
+      const m = mStr.padStart(2, "0");
+      const suffix = h >= 12 ? "PM" : "AM";
+      h = h % 12 || 12;
+      return `${h}:${m} ${suffix}`;
+    }
+
+    function toMinutes(hhmm) {
+      const [h, m] = (hhmm || "00:00").split(":").map(Number);
+      return h * 60 + m;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("opacity-0", "pointer-events-none");
+      el.classList.add("opacity-100");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        el.classList.add("opacity-0", "pointer-events-none");
+        el.classList.remove("opacity-100");
+      }, 2800);
+    }
+
+    function setSyncStatus(live, label) {
+      isFirebaseLive = live;
+      const dot = document.getElementById("syncDot");
+      const text = document.getElementById("syncText");
+      if (live) {
+        dot.className = "w-2 h-2 rounded-full bg-emerald-400";
+        text.textContent = label || "Live";
+      } else {
+        dot.className = "w-2 h-2 rounded-full bg-amber-400";
+        text.textContent = label || "Offline / Local";
+      }
+    }
+
+    // ----- FIRESTORE INITIALIZATION -----
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config === "undefined" || !__firebase_config) {
+          setSyncStatus(false, "Local Mode");
+          return;
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const appId = typeof __app_id !== "undefined" ? __app_id : "masjid-parsouna";
+
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        if (!auth.currentUser) {
+          setSyncStatus(false, "Offline / Local");
+          return;
+        }
+
+        firestoreDocRef = doc(db, "artifacts", appId, "public", "data", "masjid_info", "parsouna_main");
+
+        onSnapshot(
+          firestoreDocRef,
+          (snap) => {
+            setSyncStatus(true, "Live");
+            if (snap.exists()) {
+              const data = snap.data();
+              state = {
+                ...clone(DEFAULT_STATE),
+                ...data,
+                settings: { ...DEFAULT_STATE.settings, ...(data.settings || {}) },
+                timings: { ...DEFAULT_STATE.timings, ...(data.timings || {}) },
+                special: { ...DEFAULT_STATE.special, ...(data.special || {}) },
+              };
+              saveLocalState();
+              renderAll();
+              if (isAdminUnlocked) populateAdminFields();
+            } else {
+              // Seed initial document once
+              setDoc(firestoreDocRef, state).catch((e) => console.warn("Seed failed:", e));
+            }
+          },
+          (err) => {
+            console.warn("Firestore listener error:", err);
+            setSyncStatus(false, "Offline / Local");
+          }
+        );
+      } catch (err) {
+        console.warn("Firebase init fallback to local:", err);
+        setSyncStatus(false, "Offline / Local");
+      }
+    }
+
+    async function persistState() {
+      saveLocalState();
+      renderAll();
+      if (firestoreDocRef && auth?.currentUser) {
+        try {
+          await setDoc(firestoreDocRef, state);
+          setSyncStatus(true, "Live");
+        } catch (err) {
+          console.warn("Cloud save error:", err);
+          setSyncStatus(false, "Offline / Local");
+        }
+      }
+    }
+
+    // ----- CLOCK & DATES -----
+    function updateClockAndDates() {
+      const now = new Date();
+      // 12-hour clock with seconds
+      const timeStr = now.toLocaleTimeString("en-US", {
+        hour: "numeric",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true,
+      });
+      document.getElementById("liveClock").textContent = timeStr;
+      document.getElementById("liveDayName").textContent = now.toLocaleDateString("en-US", { weekday: "long" });
+
+      // Gregorian date
+      document.getElementById("gregorianDate").textContent = now.toLocaleDateString("en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+      });
+
+      // Hijri date with Admin offset (-2 to +2 days)
+      const offsetDays = parseInt(state.settings.hijriOffset || 0, 10);
+      const hijriTarget = new Date(now.getTime() + offsetDays * 86400000);
+      let hijriText = "";
+      try {
+        hijriText = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+        }).format(hijriTarget);
+      } catch {
+        try {
+          hijriText = new Intl.DateTimeFormat("en-u-ca-islamic", {
+            day: "numeric",
+            month: "short",
+            year: "numeric",
+          }).format(hijriTarget);
+        } catch {
+          hijriText = "Hijri Date";
+        }
+      }
+      document.getElementById("hijriDate").textContent = hijriText;
+
+      updateNextJamaatHero(now);
+    }
+
+    function getNextPrayerInfo(now) {
+      const isFriday = now.getDay() === 5;
+      const nowMins = now.getHours() * 60 + now.getMinutes();
+
+      // Daily sequence (replace Zuhr with Jumu'ah on Friday)
+      const scheduleKeys = isFriday
+        ? ["fajr", "jumuah", "asr", "maghrib", "isha"]
+        : ["fajr", "zuhr", "asr", "maghrib", "isha"];
+
+      for (const key of scheduleKeys) {
+        const jMins = toMinutes(state.timings[key].jamaat);
+        if (jMins >= nowMins) {
+          return { key, diffMins: jMins - nowMins, isTomorrow: false, isFriday };
+        }
+      }
+
+      // After Isha -> rollover to tomorrow's Fajr
+      const fajrMins = toMinutes(state.timings.fajr.jamaat);
+      return {
+        key: "fajr",
+        diffMins: 1440 - nowMins + fajrMins,
+        isTomorrow: true,
+        isFriday,
+      };
+    }
+
+    function updateNextJamaatHero(now) {
+      const t = I18N[currentLang];
+      const info = getNextPrayerInfo(now);
+      const prayerObj = state.timings[info.key];
+
+      document.getElementById("nextPrayerName").textContent =
+        (info.isTomorrow ? `${t.tomorrow} • ` : "") + t.prayers[info.key];
+      document.getElementById("nextPrayerAzan").textContent = format12Hour(prayerObj.azan);
+      document.getElementById("nextPrayerJamaat").textContent = format12Hour(prayerObj.jamaat);
+
+      let cdText = "";
+      if (info.diffMins === 0) {
+        cdText = t.liveNow;
+      } else if (info.diffMins < 60) {
+        cdText = `${info.diffMins} min ${t.baki}`;
+      } else {
+        const h = Math.floor(info.diffMins / 60);
+        const m = info.diffMins % 60;
+        cdText = m > 0 ? `${h}h ${m}m ${t.baki}` : `${h}h ${t.baki}`;
+      }
+      document.getElementById("nextPrayerCountdown").textContent = cdText;
+
+      // Friday banner
+      const friBanner = document.getElementById("fridayHighlightBanner");
+      if (info.isFriday) {
+        friBanner.classList.remove("hidden");
+        document.getElementById("lblFridayMubarak").textContent = `✨ ${t.fridayMubarak}`;
+        document.getElementById("fridayHeroTime").textContent = format12Hour(state.timings.jumuah.jamaat);
+      } else {
+        friBanner.classList.add("hidden");
+      }
+
+      return info.key;
+    }
+
+    // ----- RENDERING -----
+    function renderAll() {
+      const t = I18N[currentLang];
+
+      // Header
+      document.getElementById("headerMasjidName").textContent = state.settings.masjidName || "Masjid - Gram Parsouna";
+      document.getElementById("headerLocation").textContent = state.settings.location || "Bareilly, Uttar Pradesh";
+
+      // Static labels
+      document.getElementById("lblNextJamaat").textContent = t.nextJamaat;
+      document.getElementById("lblHeroAzan").textContent = `${t.azan}:`;
+      document.getElementById("colNamaz").textContent = t.namaz;
+      document.getElementById("colAzan").textContent = t.azan;
+      document.getElementById("colJamaat").textContent = t.jamaat;
+      document.getElementById("lblSeeAllElan").textContent = t.seeAllElan;
+      document.getElementById("lblSpecialTitle").textContent = t.specialTitle;
+      document.getElementById("lblLastUpdated").textContent = t.lastUpdated;
+      document.getElementById("defaultSampleHint").textContent = t.sampleHint;
+      document.getElementById("btnWhatsApp").textContent = t.waBtn;
+      document.getElementById("btnCopy").textContent = t.copyBtn;
+      document.getElementById("lblContactTitle").textContent = t.contactTitle;
+      document.getElementById("lblElanHeading").textContent = t.elanHeading;
+      document.getElementById("lblElanSub").textContent = t.elanSub;
+      document.getElementById("lblAdminLoginTitle").textContent = t.adminTitle;
+      document.getElementById("lblAdminLoginDesc").textContent = t.adminDesc;
+      document.getElementById("navTimings").textContent = t.navTimings;
+      document.getElementById("navElan").textContent = t.navElan;
+      document.getElementById("navAdmin").textContent = t.navAdmin;
+
+      // Active language pill
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        const active = btn.dataset.langBtn === currentLang;
+        btn.className = active
+          ? "lang-btn px-2 py-1 rounded-full bg-goldMuted text-slate-900 transition"
+          : "lang-btn px-2 py-1 rounded-full text-white/80 hover:text-white transition";
+      });
+
+      // Sample hint visibility
+      document.getElementById("defaultSampleHint").classList.toggle("hidden", !state.settings.isSampleData);
+      document.getElementById("defaultPinHint").classList.toggle("hidden", !!state.settings.pinChanged);
+
+      // Pinned Elan banner
+      const pinned = (state.announcements || []).find((a) => a.pinned);
+      const pinnedCard = document.getElementById("pinnedElanCard");
+      if (pinned) {
+        pinnedCard.classList.remove("hidden");
+        document.getElementById("pinnedElanCategory").textContent = pinned.category;
+        document.getElementById("pinnedElanText").textContent = pinned.text;
+      } else {
+        pinnedCard.classList.add("hidden");
+      }
+
+      // Prayer Rows
+      const nextKey = updateNextJamaatHero(new Date());
+      const rowsEl = document.getElementById("prayerRowsContainer");
+      const nowMs = Date.now();
+      const twoDaysMs = 48 * 3600 * 1000;
+
+      rowsEl.innerHTML = PRAYER_ORDER.map((key) => {
+        const p = state.timings[key];
+        const isNext = key === nextKey;
+        const isJumuah = key === "jumuah";
+        const isRecentlyUpdated = p.updatedAt && nowMs - p.updatedAt < twoDaysMs;
+
+        const rowBg = isNext
+          ? "bg-emerald-50/90 dark:bg-emerald-950/45 border-l-4 border-l-emeraldDeep dark:border-l-goldMuted"
+          : isJumuah
+          ? "bg-amber-50/50 dark:bg-amber-950/15"
+          : "";
+
+        return `
+          <div class="grid grid-cols-12 items-center px-4 py-3.5 ${rowBg} transition-colors">
+            <div class="col-span-5 flex flex-col">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="font-bold text-slate-900 dark:text-white scale-title ${isJumuah ? "text-amber-800 dark:text-goldSoft" : ""}">
+                  ${t.prayers[key]}
+                </span>
+                ${
+                  isRecentlyUpdated
+                    ? `<span class="text-[9px] uppercase font-bold px-1.5 py-0.5 rounded-full bg-emeraldDeep text-white">${t.updatedBadge}</span>`
+                    : ""
+                }
+              </div>
+              ${isJumuah ? `<span class="text-[10px] text-slate-500 dark:text-slate-400">Khutbah &amp; Jamaat</span>` : ""}
+            </div>
+            <div class="col-span-3 text-center text-sm font-medium text-slate-600 dark:text-slate-300 tabular-nums">
+              ${format12Hour(p.azan)}
+            </div>
+            <div class="col-span-4 text-right font-extrabold text-base text-emeraldDeep dark:text-goldSoft tabular-nums scale-time">
+              ${format12Hour(p.jamaat)}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Special Timings
+      const spCard = document.getElementById("specialTimingsCard");
+      if (state.special && state.special.enabled) {
+        spCard.classList.remove("hidden");
+        const spBody = document.getElementById("specialTimingsBody");
+        spBody.classList.toggle("hidden", specialCollapsed);
+        document.getElementById("specialChevron").textContent = specialCollapsed ? "▶" : "▼";
+        spBody.innerHTML = ["sehri", "iftar", "taraweeh", "eid"]
+          .map(
+            (k) => `
+            <div class="flex items-center justify-between py-2.5 text-sm">
+              <span class="font-semibold text-slate-700 dark:text-slate-200">${t.specialLabels[k]}</span>
+              <span class="font-extrabold text-emeraldDeep dark:text-goldSoft tabular-nums">${format12Hour(state.special[k])}</span>
+            </div>
+          `
+          )
+          .join("");
+      } else {
+        spCard.classList.add("hidden");
+      }
+
+      // Last Updated Footer
+      const luDate = new Date(state.lastUpdatedAt || Date.now());
+      document.getElementById("lastUpdatedDisplay").textContent = luDate.toLocaleString("en-IN", {
+        day: "numeric",
+        month: "short",
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true,
+      });
+
+      const noteEl = document.getElementById("lastUpdateNoteDisplay");
+      if (state.lastUpdateNote) {
+        noteEl.classList.remove("hidden");
+        noteEl.textContent = `“${state.lastUpdateNote}”`;
+      } else {
+        noteEl.classList.add("hidden");
+      }
+
+      // Contact Imam Card
+      const contactCard = document.getElementById("contactCard");
+      if (state.settings.contact && state.settings.contact.trim()) {
+        contactCard.classList.remove("hidden");
+        document.getElementById("contactNumberDisplay").textContent = state.settings.contact;
+        document.getElementById("contactCallLink").href = `tel:${state.settings.contact.replace(/\s+/g, "")}`;
+      } else {
+        contactCard.classList.add("hidden");
+      }
+
+      renderAnnouncements();
+      updateClockAndDates();
+    }
+
+    function renderAnnouncements() {
+      const container = document.getElementById("elanListContainer");
+      const list = [...(state.announcements || [])].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || b.createdAt - a.createdAt);
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="rounded-2xl bg-white dark:bg-nightCard p-6 text-center text-sm text-slate-500 border border-slate-200 dark:border-nightBorder">Abhi koi elan nahi hai.</div>`;
+        return;
+      }
+
+      container.innerHTML = list
+        .map((a) => {
+          const dt = new Date(a.createdAt || Date.now()).toLocaleString("en-IN", {
+            day: "numeric",
+            month: "short",
+            hour: "numeric",
+            minute: "2-digit",
+            hour12: true,
+          });
+          return `
+            <div class="rounded-2xl bg-white dark:bg-nightCard border ${a.pinned ? "border-goldMuted/70" : "border-slate-200 dark:border-nightBorder"} p-4 shadow-sm space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/70 text-emeraldDeep dark:text-goldSoft border border-emeraldDeep/15">
+                  ${a.pinned ? "📌 " : ""}${a.category}
+                </span>
+                <span class="text-[11px] text-slate-400">${dt}</span>
+              </div>
+              <p class="text-sm text-slate-800 dark:text-slate-100 leading-relaxed">${a.text}</p>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    // ----- WHATSAPP SHARE & COPY -----
+    function buildShareText() {
+      const t = I18N[currentLang];
+      const dateStr = new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      let text = `🕌 *${state.settings.masjidName}*\n📍 ${state.settings.location}\n📅 ${dateStr}\n\n`;
+      text += `*Namaz — Azan | Jamaat*\n`;
+      PRAYER_ORDER.forEach((k) => {
+        text += `• ${t.prayers[k]}: ${format12Hour(state.timings[k].azan)} | *${format12Hour(state.timings[k].jamaat)}*\n`;
+      });
+      const pinned = (state.announcements || []).find((a) => a.pinned);
+      if (pinned) {
+        text += `\n📢 *${pinned.category}:* ${pinned.text}\n`;
+      }
+      text += `\n_Live timings updated for our village._`;
+      return text;
+    }
+
+    window.shareOnWhatsApp = function () {
+      const text = encodeURIComponent(buildShareText());
+      window.open(`https://wa.me/?text=${text}`, "_blank");
+    };
+
+    window.copyTimetable = function () {
+      const text = buildShareText();
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("✅ Timetable copy ho gaya! WhatsApp par paste karein.");
+      } catch {
+        showToast("Copy nahi ho saka.");
+      }
+      document.body.removeChild(ta);
+    };
+
+    // ----- UI CONTROLS -----
+    window.switchTab = function (tab) {
+      ["timings", "elan", "admin"].forEach((name) => {
+        document.getElementById(`tab-${name}`).classList.toggle("hidden", name !== tab);
+      });
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        const active = btn.dataset.nav === tab;
+        btn.className = active
+          ? "nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-emeraldDeep dark:text-goldSoft transition"
+          : "nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-500 dark:text-slate-400 transition";
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.setLanguage = function (lang) {
+      currentLang = lang;
+      localStorage.setItem("masjid_lang", lang);
+      renderAll();
+    };
+
+    window.toggleFontSize = function () {
+      isLargeFont = !isLargeFont;
+      localStorage.setItem("masjid_large_font", isLargeFont ? "1" : "0");
+      document.body.classList.toggle("large-font", isLargeFont);
+      document.getElementById("fontToggleBtn").textContent = isLargeFont ? "A-" : "A+";
+    };
+
+    window.toggleDarkMode = function () {
+      isDarkMode = !isDarkMode;
+      localStorage.setItem("masjid_dark_mode", isDarkMode ? "1" : "0");
+      document.documentElement.classList.toggle("dark", isDarkMode);
+      document.getElementById("themeIcon").textContent = isDarkMode ? "☀️" : "🌙";
+    };
+
+    window.toggleSpecialCollapse = function () {
+      specialCollapsed = !specialCollapsed;
+      renderAll();
+    };
+
+    // ----- ADMIN PANEL LOGIC -----
+    window.verifyAdminPin = function () {
+      const entered = document.getElementById("adminPinInput").value.trim();
+      const correct = String(state.settings.adminPin || "1234");
+      if (entered === correct) {
+        isAdminUnlocked = true;
+        document.getElementById("adminLockCard").classList.add("hidden");
+        document.getElementById("adminDashboard").classList.remove("hidden");
+        document.getElementById("adminPinInput").value = "";
+        switchAdminSub("times");
+        populateAdminFields();
+        showToast("Admin Panel unlocked ✅");
+      } else {
+        showToast("❌ Galat PIN! Dobara koshish karein.");
+      }
+    };
+
+    window.lockAdmin = function () {
+      isAdminUnlocked = false;
+      document.getElementById("adminLockCard").classList.remove("hidden");
+      document.getElementById("adminDashboard").classList.add("hidden");
+    };
+
+    window.switchAdminSub = function (sub) {
+      ["times", "elan", "settings", "logs"].forEach((s) => {
+        document.getElementById(`admin-sub-${s}`).classList.toggle("hidden", s !== sub);
+      });
+      document.querySelectorAll(".admin-sub-btn").forEach((btn) => {
+        const active = btn.dataset.adminSub === sub;
+        btn.className = active
+          ? "admin-sub-btn flex-1 whitespace-nowrap px-3 py-2 rounded-xl text-xs font-bold bg-emeraldDeep text-white transition"
+          : "admin-sub-btn flex-1 whitespace-nowrap px-3 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 transition";
+      });
+    };
+
+    function populateAdminFields() {
+      const t = I18N[currentLang];
+      // Time inputs
+      document.getElementById("adminTimeInputs").innerHTML = PRAYER_ORDER.map((k) => {
+        const p = state.timings[k];
+        return `
+          <div class="rounded-2xl bg-white dark:bg-nightCard border border-slate-200 dark:border-nightBorder p-3.5">
+            <div class="font-bold text-sm text-emeraldDeep dark:text-goldSoft mb-2">${t.prayers[k]}</div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="text-[11px] font-semibold text-slate-500">Azan Time</label>
+                <input id="inp-azan-${k}" type="time" value="${p.azan}"
+                  class="w-full mt-1 px-3 py-2.5 rounded-xl border border-slate-300 dark:border-nightBorder bg-slate-50 dark:bg-black/30 text-sm font-bold" />
+              </div>
+              <div>
+                <label class="text-[11px] font-semibold text-slate-500">Jamaat Time</label>
+                <input id="inp-jamaat-${k}" type="time" value="${p.jamaat}"
+                  class="w-full mt-1 px-3 py-2.5 rounded-xl border border-emeraldDeep/40 dark:border-goldMuted/40 bg-emerald-50/40 dark:bg-black/30 text-sm font-bold" />
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Settings
+      document.getElementById("setMasjidName").value = state.settings.masjidName || "";
+      document.getElementById("setLocation").value = state.settings.location || "";
+      document.getElementById("setContact").value = state.settings.contact || "";
+      document.getElementById("setHijriOffset").value = String(state.settings.hijriOffset || 0);
+
+      // Special timings
+      document.getElementById("setSpecialEnabled").checked = !!state.special.enabled;
+      document.getElementById("spSehri").value = state.special.sehri || "05:15";
+      document.getElementById("spIftar").value = state.special.iftar || "18:10";
+      document.getElementById("spTaraweeh").value = state.special.taraweeh || "20:00";
+      document.getElementById("spEid").value = state.special.eid || "08:00";
+
+      // Admin Elan list
+      document.getElementById("adminElanList").innerHTML = (state.announcements || [])
+        .map(
+          (a) => `
+          <div class="rounded-2xl bg-white dark:bg-nightCard border border-slate-200 dark:border-nightBorder p-3.5 space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-emeraldDeep dark:text-goldSoft">${a.pinned ? "📌 " : ""}${a.category}</span>
+              <div class="flex gap-2">
+                <button onclick="togglePinElan('${a.id}')" class="px-2 py-1 rounded-lg bg-amber-100 dark:bg-amber-900/40 text-amber-900 dark:text-goldSoft font-bold">
+                  ${a.pinned ? "Unpin" : "Pin"}
+                </button>
+                <button onclick="deleteElan('${a.id}')" class="px-2 py-1 rounded-lg bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300 font-bold">
+                  Delete
+                </button>
+              </div>
+            </div>
+            <p class="text-xs text-slate-700 dark:text-slate-200">${a.text}</p>
+          </div>
+        `
+        )
+        .join("");
+
+      // History Log
+      const logs = state.history || [];
+      document.getElementById("historyLogContainer").innerHTML =
+        logs.length === 0
+          ? `<div class="rounded-2xl bg-white dark:bg-nightCard p-4 text-xs text-slate-500 border border-slate-200 dark:border-nightBorder">Abhi koi update history nahi hai.</div>`
+          : logs
+              .map(
+                (l) => `
+                <div class="rounded-2xl bg-white dark:bg-nightCard border border-slate-200 dark:border-nightBorder p-3 text-xs space-y-1">
+                  <div class="flex justify-between font-bold text-emeraldDeep dark:text-goldSoft">
+                    <span>${l.prayer}</span>
+                    <span class="text-slate-400 font-normal">${new Date(l.at).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", hour12: true })}</span>
+                  </div>
+                  <p class="text-slate-600 dark:text-slate-300">${l.detail}</p>
+                </div>
+              `
+              )
+              .join("");
+    }
+
+    window.saveAllTimings = async function () {
+      const now = Date.now();
+      let changedCount = 0;
+      const newLogs = [];
+
+      PRAYER_ORDER.forEach((k) => {
+        const newAzan = document.getElementById(`inp-azan-${k}`).value;
+        const newJamaat = document.getElementById(`inp-jamaat-${k}`).value;
+        const old = state.timings[k];
+
+        if (newAzan !== old.azan || newJamaat !== old.jamaat) {
+          changedCount++;
+          newLogs.push({
+            prayer: k.toUpperCase(),
+            detail: `Azan: ${format12Hour(old.azan)}→${format12Hour(newAzan)} | Jamaat: ${format12Hour(old.jamaat)}→${format12Hour(newJamaat)}`,
+            at: now,
+          });
+          state.timings[k] = { azan: newAzan, jamaat: newJamaat, updatedAt: now };
+        }
+      });
+
+      const reason = document.getElementById("changeReasonInput").value.trim();
+      state.lastUpdatedAt = now;
+      state.lastUpdateNote = reason;
+      state.settings.isSampleData = false;
+      state.history = [...newLogs, ...(state.history || [])].slice(0, 10);
+
+      document.getElementById("changeReasonInput").value = "";
+      await persistState();
+      populateAdminFields();
+      showToast(changedCount > 0 ? `✅ ${changedCount} namaz time update ho gaye!` : "✅ Timings saved!");
+    };
+
+    window.addAnnouncement = async function () {
+      const category = document.getElementById("newElanCategory").value;
+      const text = document.getElementById("newElanText").value.trim();
+      const pinned = document.getElementById("newElanPinned").checked;
+      if (!text) return showToast("Elan ka text likhein.");
+
+      if (pinned) {
+        state.announcements.forEach((a) => (a.pinned = false));
+      }
+      state.announcements.unshift({
+        id: "elan-" + Date.now(),
+        category,
+        text,
+        pinned,
+        createdAt: Date.now(),
+      });
+      document.getElementById("newElanText").value = "";
+      document.getElementById("newElanPinned").checked = false;
+      await persistState();
+      populateAdminFields();
+      showToast("📢 Naya Elan post ho gaya!");
+    };
+
+    window.togglePinElan = async function (id) {
+      state.announcements = state.announcements.map((a) =>
+        a.id === id ? { ...a, pinned: !a.pinned } : { ...a, pinned: false }
+      );
+      await persistState();
+      populateAdminFields();
+    };
+
+    window.deleteElan = async function (id) {
+      state.announcements = state.announcements.filter((a) => a.id !== id);
+      await persistState();
+      populateAdminFields();
+      showToast("Elan delete ho gaya.");
+    };
+
+    window.saveSettings = async function () {
+      state.settings.masjidName = document.getElementById("setMasjidName").value.trim() || "Masjid - Gram Parsouna";
+      state.settings.location = document.getElementById("setLocation").value.trim() || "Bareilly, Uttar Pradesh";
+      state.settings.contact = document.getElementById("setContact").value.trim();
+      state.settings.hijriOffset = parseInt(document.getElementById("setHijriOffset").value, 10) || 0;
+      await persistState();
+      showToast("⚙️ Settings save ho gayi!");
+    };
+
+    window.saveSpecialTimings = async function () {
+      state.special = {
+        enabled: document.getElementById("setSpecialEnabled").checked,
+        sehri: document.getElementById("spSehri").value,
+        iftar: document.getElementById("spIftar").value,
+        taraweeh: document.getElementById("spTaraweeh").value,
+        eid: document.getElementById("spEid").value,
+      };
+      await persistState();
+      showToast("🌙 Khas Auqaat save ho gaye!");
+    };
+
+    window.changeAdminPin = async function () {
+      const np = document.getElementById("newPinInput").value.trim();
+      if (!/^\d{4}$/.test(np)) return showToast("4-digit number PIN daalein.");
+      state.settings.adminPin = np;
+      state.settings.pinChanged = true;
+      document.getElementById("newPinInput").value = "";
+      await persistState();
+      showToast("🔐 Admin PIN update ho gaya!");
+    };
+
+    // ----- BOOTSTRAP -----
+    window.addEventListener("load", () => {
+      if (isDarkMode) {
+        document.documentElement.classList.add("dark");
+        document.getElementById("themeIcon").textContent = "☀️";
+      }
+      if (isLargeFont) {
+        document.body.classList.add("large-font");
+        document.getElementById("fontToggleBtn").textContent = "A-";
+      }
+      switchTab("timings");
+      renderAll();
+      initFirebase();
+      setInterval(updateClockAndDates, 1000);
+    });
+  </script>
+</body>
+</html>
+```
